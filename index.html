@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acender | Economize até 20% na conta de luz</title>
+<meta name="description" content="Energia solar por assinatura na Bahia: economize até 20% na conta da Coelba, sem obras, sem placas e sem investimento. Simule grátis com a sua fatura.">
+<meta property="og:title" content="Acender | Economize até 20% na conta de luz">
+<meta property="og:description" content="Energia solar por assinatura: sem obras, sem placas e sem investimento. Simule grátis com a sua fatura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0C315D; --navy-2:#082446; --navy-3:#123E73;
+    --sol:#FBBC04; --sol-2:#E2A903;
+    --tinta:#13254B; --cinza:#5A6785; --linha:#E3E8F1; --fundo:#F5F7FB; --branco:#fff;
+    --raio:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:var(--branco);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.12;letter-spacing:-.02em}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;
+       padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-sol{background:var(--sol);color:var(--navy-2)}
+  .btn-sol:hover{background:var(--sol-2)}
+  .btn-linha{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+  .btn-linha:hover{box-shadow:inset 0 0 0 2px #fff}
+
+  /* Topo */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  header img{height:40px;width:auto;display:block}
+  header nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
+  header nav a{text-decoration:none;color:var(--cinza)}
+  header nav a:hover{color:var(--navy)}
+  header .btn{padding:10px 18px;font-size:14px}
+
+  /* Hero */
+  .hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(251,188,4,.22),transparent 60%),
+        linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:84px}
+  .selo{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+        padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:#DCE4F2;margin-bottom:22px}
+  .selo i{width:8px;height:8px;border-radius:50%;background:var(--sol);display:inline-block}
+  .hero h1{font-size:clamp(34px,5vw,56px);font-weight:800;margin-bottom:18px}
+  .hero h1 span{color:var(--sol)}
+  .hero p.lead{font-size:clamp(16px,1.6vw,19px);color:#C9D3E3;max-width:560px;margin-bottom:28px}
+  .hero .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+  .checks{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px;color:#DCE4F2}
+  .checks span::before{content:"✓";color:var(--sol);font-weight:800;margin-right:7px}
+
+  .cartao{background:#fff;color:var(--tinta);border-radius:24px;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.28)}
+  .cartao h3{font-size:15px;color:var(--cinza);font-weight:600;font-family:Inter,sans-serif;letter-spacing:0;margin-bottom:16px}
+  .linha-val{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px dashed var(--linha);font-size:15px}
+  .linha-val b{font-family:"Plus Jakarta Sans",sans-serif;font-size:20px}
+  .linha-val.riscado b{color:#9AA5BC;text-decoration:line-through;text-decoration-thickness:2px}
+  .economia{margin-top:16px;background:var(--navy);color:#fff;border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+  .economia small{display:block;color:#C9D3E3;font-size:12.5px}
+  .economia b{font-family:"Plus Jakarta Sans",sans-serif;font-size:26px;color:var(--sol)}
+  .cartao .nota{font-size:11.5px;color:#8A94AB;margin-top:12px}
+
+  /* Seções */
+  section{padding:88px 0}
+  .titulo{text-align:center;max-width:720px;margin:0 auto 48px}
+  .titulo .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4472C4;margin-bottom:10px}
+  .titulo h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;color:var(--navy);margin-bottom:12px}
+  .titulo p{color:var(--cinza);font-size:17px}
+
+  .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:p}
+  .passo{background:var(--fundo);border-radius:var(--raio);padding:26px 22px;position:relative}
+  .passo::before{counter-increment:p;content:counter(p);display:flex;align-items:center;justify-content:center;width:40px;height:40px;
+                 border-radius:12px;background:var(--navy);color:var(--sol);font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:18px;margin-bottom:16px}
+  .passo h3{font-size:18px;color:var(--navy);margin-bottom:8px}
+  .passo p{font-size:15px;color:var(--cinza)}
+
+  .beneficios{background:var(--fundo)}
+  .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .bene{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:26px}
+  .bene .ic{width:46px;height:46px;border-radius:14px;background:#FFF5D6;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+  .bene h3{font-size:18px;color:var(--navy);margin-bottom:8px}
+  .bene p{font-size:15px;color:var(--cinza)}
+
+  .simular{background:linear-gradient(180deg,#fff 0%,var(--fundo) 100%)}
+  .quadro-sim{max-width:780px;margin:0 auto;background:#fff;border:1px solid var(--linha);border-radius:26px;box-shadow:0 24px 60px rgba(12,49,93,.10);overflow:hidden}
+  .quadro-sim iframe{display:block;width:100%;height:1180px;border:0}
+  .sim-rodape{text-align:center;font-size:14px;color:var(--cinza);margin-top:16px}
+  .sim-rodape a{color:var(--navy);font-weight:600}
+
+  .faq{max-width:780px;margin:0 auto}
+  details{border-bottom:1px solid var(--linha);padding:20px 4px}
+  summary{cursor:pointer;list-style:none;font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:17.5px;color:var(--navy);display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:24px;line-height:1;color:#4472C4;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--cinza);font-size:15.5px;margin-top:10px;max-width:680px}
+
+  .final{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;text-align:center}
+  .final h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin-bottom:12px}
+  .final p{color:#C9D3E3;font-size:17px;margin-bottom:28px}
+  .final .acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  footer{background:var(--navy-2);color:#9FB0CC;font-size:14px;padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer b{color:#fff}
+  footer a{text-decoration:none;color:#DCE4F2}
+
+  .zap{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;
+       display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .zap svg{width:30px;height:30px;fill:#fff}
+
+  @media (max-width:980px){
+    .hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:56px}
+    .passos{grid-template-columns:repeat(2,1fr)}
+    .grade{grid-template-columns:1fr 1fr}
+    header nav a{display:none}
+  }
+  @media (max-width:620px){
+    section{padding:64px 0}
+    .passos,.grade{grid-template-columns:1fr}
+    .hero .acoes .btn{width:100%}
+    .quadro-sim{border-radius:18px}
+    .quadro-sim iframe{height:1380px}
+    header img{height:34px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#topo" aria-label="Acender"><img src="data:image/png;base64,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" alt="Acender"></a>
+    <nav>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="btn btn-sol" href="#simular">Simular economia</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="selo"><i></i> Energia solar por assinatura na Bahia</div>
+        <h1>Sua conta de luz até <span>20% mais barata</span>, sem obras e sem placas.</h1>
+        <p class="lead">Você aluga uma fração das nossas usinas solares e recebe a energia em créditos direto na sua conta da Coelba. Envie sua fatura e veja a sua economia em menos de 1 minuto.</p>
+        <div class="acoes">
+          <a class="btn btn-sol" href="#simular">⚡ Simular minha economia</a>
+          <a class="btn btn-linha" href="https://wa.me/5571984501663?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20energia%20por%20assinatura%20da%20Acender." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+        <div class="checks">
+          <span>Sem investimento</span>
+          <span>Sem obras</span>
+          <span>Contrato de 12 meses</span>
+        </div>
+      </div>
+      <div class="cartao" aria-label="Exemplo de economia">
+        <h3>Exemplo: conta de 700 kWh por mês</h3>
+        <div class="linha-val riscado"><span>Hoje, com a Coelba</span><b>R$ 829,59</b></div>
+        <div class="linha-val"><span>Com a Acender</span><b>R$ 663,67</b></div>
+        <div class="economia"><div><small>Você economiza</small>por mês</div><b>R$ 165,92</b></div>
+        <div class="linha-val" style="border:0;padding-bottom:0"><span>Em 12 meses</span><b style="color:var(--navy)">≈ R$ 1.990</b></div>
+        <p class="nota">Exemplo ilustrativo com 20% de economia e o valor do kWh praticado na Bahia. Não inclui a COSIP (iluminação pública). Faça a simulação com a sua fatura para ver o seu valor.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="titulo">
+        <span class="tag">Como funciona</span>
+        <h2>Energia limpa que vira desconto na sua conta</h2>
+        <p>É o sistema de geração distribuída, regulado pela ANEEL. Você continua cliente da Coelba, só que pagando menos.</p>
+      </div>
+      <div class="passos">
+        <div class="passo"><h3>Você adere</h3><p>Envie a sua fatura, receba a proposta e faça a adesão online, pelo celular.</p></div>
+        <div class="passo"><h3>A usina gera</h3><p>Nossas usinas solares geram energia limpa e injetam direto na rede da distribuidora.</p></div>
+        <div class="passo"><h3>Viram créditos</h3><p>A energia é convertida em créditos que abatem o valor da sua conta de luz.</p></div>
+        <div class="passo"><h3>Você economiza</h3><p>Todo mês a sua conta vem menor, e esse dinheiro fica no seu bolso.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="beneficios" class="beneficios">
+    <div class="wrap">
+      <div class="titulo">
+        <span class="tag">Por que a Acender</span>
+        <h2>Risco zero, benefício imediato</h2>
+      </div>
+      <div class="grade">
+        <div class="bene"><div class="ic">💰</div><h3>Até 20% de economia</h3><p>Desconto todo mês sobre a energia da sua conta, sem precisar mudar seus hábitos.</p></div>
+        <div class="bene"><div class="ic">🏠</div><h3>Sem obras, sem placas</h3><p>A geração é remota: zero placas no telhado, zero obras e zero custo de manutenção.</p></div>
+        <div class="bene"><div class="ic">📄</div><h3>Contrato de 12 meses</h3><p>Prazo curto e seguro, com adesão simples: só uma assinatura para começar.</p></div>
+        <div class="bene"><div class="ic">⚖️</div><h3>Amparo legal</h3><p>Enquadrado na Lei 14.300/2022 e nas regras da ANEEL para geração distribuída.</p></div>
+        <div class="bene"><div class="ic">🛡️</div><h3>Proteção nas bandeiras</h3><p>Quando a bandeira fica amarela ou vermelha, a sua economia em reais aumenta junto.</p></div>
+        <div class="bene"><div class="ic">🌱</div><h3>Energia 100% solar</h3><p>Você passa a usar energia limpa e renovável, gerada aqui na Bahia.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="simular" class="simular">
+    <div class="wrap">
+      <div class="titulo">
+        <span class="tag">Simulação grátis</span>
+        <h2>Descubra quanto você vai economizar</h2>
+        <p>Envie a sua fatura da Coelba (PDF ou foto). A proposta fica pronta na hora, sem compromisso.</p>
+      </div>
+      <div class="quadro-sim">
+        <iframe src="https://propostas-cbee.streamlit.app/?simular=1&amp;embed=true" title="Simulação de economia" loading="lazy" allow="clipboard-write"></iframe>
+      </div>
+      <p class="sim-rodape">O simulador não carregou? <a href="https://propostas-cbee.streamlit.app/?simular=1" target="_blank" rel="noopener">Abra em tela cheia</a> ou fale com a gente pelo <a href="https://wa.me/5571984501663" target="_blank" rel="noopener">WhatsApp</a>.</p>
+    </div>
+  </section>
+
+  <section id="duvidas">
+    <div class="wrap">
+      <div class="titulo">
+        <span class="tag">Dúvidas frequentes</span>
+        <h2>Perguntas que todo mundo faz</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Preciso instalar placas solares ou fazer alguma obra?</summary>
+          <p>Não. A energia é gerada nas nossas usinas e chega até você como créditos na conta de luz. Nada muda na sua casa ou empresa.</p></details>
+        <details><summary>Vou deixar de ser cliente da Coelba?</summary>
+          <p>Não. Você continua recebendo a conta da Coelba normalmente, só que com os créditos da energia solar abatendo o valor.</p></details>
+        <details><summary>Quanto tempo dura o contrato?</summary>
+          <p>O contrato é de 12 meses.</p></details>
+        <details><summary>Isso é legal e regulamentado?</summary>
+          <p>Sim. A geração distribuída é prevista na Lei 14.300/2022 e regulada pela ANEEL.</p></details>
+        <details><summary>O que eu preciso para simular?</summary>
+          <p>Só a sua conta de luz da Coelba, em PDF (baixado no site ou app da Coelba) ou uma foto da conta inteira, bem iluminada. Em menos de 1 minuto você vê a proposta.</p></details>
+        <details><summary>A simulação tem algum custo ou compromisso?</summary>
+          <p>Não. A simulação é grátis e sem compromisso. Você só faz a adesão se quiser, pelo próprio link da proposta.</p></details>
+        <details><summary>Meus dados ficam seguros?</summary>
+          <p>Sim. Usamos os seus dados e a sua fatura apenas para preparar a proposta e falar com você, conforme a Lei Geral de Proteção de Dados (LGPD).</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Vamos assinar a sua economia?</h2>
+      <p>Simule agora ou fale com um consultor.</p>
+      <div class="acoes">
+        <a class="btn btn-sol" href="#simular">⚡ Simular minha economia</a>
+        <a class="btn btn-linha" href="https://wa.me/5571984501663" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>ACENDER</b> · Energia que compensa</span>
+    <span><a href="mailto:contato@acenderenergia.com">contato@acenderenergia.com</a> · <a href="https://wa.me/5571984501663" target="_blank" rel="noopener">(71) 98450-1663</a></span>
+  </div>
+</footer>
+
+<a class="zap" href="https://wa.me/5571984501663?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20energia%20por%20assinatura%20da%20Acender." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.8 9.9 5.1 16 5.1s11 4.7 11 10.6-4.9 10.7-11 10.7zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.1.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+</body>
+</html>
